@@ -1,0 +1,224 @@
+.newsmanager {
+    width: min(100%, var(--content-max));
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 28px 16px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.newsmanager .nm-form {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: white;
+    box-shadow: var(--shadow-sm);
+    animation: slideInUp 0.35s ease-out;
+}
+
+.newsmanager .nm-form .nm-title {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.newsmanager .nm-form label {
+    color: var(--text-gray);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.newsmanager .nm-form > label,
+.newsmanager .nm-form > input,
+.newsmanager .nm-form > textarea {
+    grid-column: 1 / -1;
+}
+
+.newsmanager .nm-form input,
+.newsmanager .nm-form textarea,
+.newsmanager .nm-form select {
+    width: 100%;
+    border: 1px solid var(--border-gray);
+    border-radius: var(--radius-md);
+    padding: 12px 13px;
+    background: var(--surface-muted);
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.newsmanager .nm-form input:focus,
+.newsmanager .nm-form textarea:focus,
+.newsmanager .nm-form select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.1);
+}
+
+.newsmanager .nm-form textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.newsmanager .nm-form input.error,
+.newsmanager .nm-form textarea.error,
+.newsmanager .nm-form select.error {
+    border-color: var(--error-color);
+    background: var(--error-background);
+}
+
+.newsmanager .nm-form .nm-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.newsmanager .nm-btns {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.newsmanager .nm-btns button,
+.newsmanager .pagination button,
+.newsmanager .nm-table .btn-edit,
+.newsmanager .nm-table .btn-delete {
+    border: 0;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.newsmanager .nm-btns button {
+    min-height: 42px;
+    padding: 0 18px;
+}
+
+.newsmanager .btn-save {
+    background: #142033;
+    color: white;
+}
+
+.newsmanager .btn-save:hover {
+    transform: translateY(-1px);
+    background: var(--primary-blue);
+}
+
+.newsmanager .btn-cancel {
+    background: #eef2f6;
+    color: var(--text-dark);
+}
+
+.newsmanager .btn-cancel:hover {
+    background: #dfe7ef;
+}
+
+.newsmanager .nm-table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.newsmanager .nm-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.newsmanager .nm-table th {
+    padding: 14px 16px;
+    background: #f8fafc;
+    color: var(--text-gray);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.newsmanager .nm-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.newsmanager .nm-table tbody tr:hover td {
+    background: #fbfcfe;
+}
+
+.newsmanager .nm-table .btn-edit,
+.newsmanager .nm-table .btn-delete {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+.newsmanager .nm-table .btn-edit {
+    background: #edf4ff;
+    color: var(--primary-blue);
+}
+
+.newsmanager .nm-table .btn-delete {
+    background: #fff1f2;
+    color: #b42318;
+}
+
+.newsmanager .pagination {
+    margin: 10px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.newsmanager .pagination button {
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--border-color);
+    background: white;
+    color: var(--text-dark);
+}
+
+.newsmanager .pagination button:hover:not(:disabled) {
+    border-color: var(--primary-blue);
+    transform: translateY(-1px);
+}
+
+.newsmanager .pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.newsmanager .pagination span {
+    color: var(--text-gray);
+    font-weight: 800;
+}
+
+@media (max-width: 720px) {
+    .newsmanager {
+        padding: 18px 10px 34px;
+    }
+
+    .newsmanager .nm-form,
+    .newsmanager .nm-form .nm-row {
+        grid-template-columns: 1fr;
+    }
+
+    .newsmanager .nm-btns {
+        flex-direction: column;
+    }
+}
